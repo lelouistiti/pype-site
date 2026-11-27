@@ -78,7 +78,7 @@ session are already shown as rest).
 Minimal valid example (shown expanded for readability — send it minified):
 
 {"planName":"10 km sub-50","goal":"10 km in 50:00","startDate":"2026-06-15",
-"endDate":"2026-08-23","coachSummary":"Paces derived from a recent 5 km in 24:30.",
+"endDate":"2026-06-28","coachSummary":"Paces derived from a recent 5 km in 24:30.",
 "lib":{
  "t1":{"type":"Endurance","title":"Easy run","intensity":"easy","detail":"steady easy run","pace":"5:40/km"},
  "t2":{"type":"Fractionné VMA","title":"Short intervals","intensity":"hard","detail":"8x400 m, rest 1'30 jog","pace":"4:30/km"},
@@ -90,7 +90,7 @@ Minimal valid example (shown expanded for readability — send it minified):
    {"ref":"t1","date":"2026-06-21","durationMin":70,"distanceKm":12}]},
  {"weekNumber":2,"focus":"build","sessions":[
    {"ref":"t2","date":"2026-06-25","durationMin":55,"distanceKm":10,"detail":"10x400 m, rest 1'15 jog","pace":"4:25/km"},
-   {"ref":"t3","date":"2026-08-23","durationMin":50,"distanceKm":10,"isRace":true}]}]}
+   {"ref":"t3","date":"2026-06-28","durationMin":50,"distanceKm":10,"isRace":true}]}]}
 
 ================================================================================
 4. THE LIBRARY IS COMPRESSION, NOT SIMPLIFICATION
