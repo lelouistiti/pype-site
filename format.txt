@@ -110,6 +110,12 @@ Coach EXACTLY as if you were writing every session out in full.
 5. FIELD RULES
 ================================================================================
 
+"durationMin" IS MANDATORY on every session, in minutes, whatever the sport —
+including the ones that also carry a distance. It is the only figure Pype can
+show for a session with no distance, and the only one it can total for the
+"training time" of the plan. A plan sent without it displays blank durations
+and a training time of zero.
+
 NUMBERS COVER THE WHOLE SESSION — "durationMin", "distanceKm"/"distanceM" and
 "dplusM" describe the COMPLETE session, warm-up and cool-down INCLUDED, even the
 ones Pype adds for you (count ~15 min warm-up + ~10 min cool-down on an intense
@@ -144,6 +150,13 @@ accepted). Always send it: it is what tells Pype to add a warm-up and cool-down.
 If the source gives no pace, DERIVE one from the goal time or a recent race
 (Riegel: t2 = t1 x (d2/d1)^1.06) and from where the week sits in the plan.
 Never leave an active session without an intensity cue.
+VALUES ONLY, NO WORDS. Pype prints "pace" on its own, right-aligned, as the
+figure of the session or of the block — words there are noise and overflow the
+column. Two paces in one session (fast/slow, rep/recovery) are separated by
+" · ", in the order the "detail" describes them.
+  GOOD  "4:30/km"      "3:50 · 5:30"      "Z4 280W"      "RPE 8"
+  BAD   "fast 3:50, slow 5:30"            "around 4:30/km"
+What the figures MEAN belongs in "detail" ("10 x 1' fast / 1' easy").
 
 METRICS PER SPORT:
   course   "distanceKm" (ALWAYS kilometres, even for a miles user — Pype
@@ -161,6 +174,13 @@ whose source states its own warm-up/cool-down, or a muscu/crossfit session
 (one block per exercise or part). Block = { "label", "detail", "pace"? }. If
 you send blocks, send the WHOLE session; Pype will not add anything that your
 first and last blocks already look like.
+A block's "pace" is its DURATION or its pace, as a value alone — Pype prints it
+right-aligned next to the block ("15'", "3:50 · 5:30", "10'", "6x80 m"). Give
+one to EVERY block, warm-up and cool-down included.
+A main set written as reps is READ by Pype to draw the session's effort profile,
+so keep the classic shape in "detail": "<n> x <work> / <recovery>" or
+"<n> x <work>, recovery <r>" — "10 x 1' fast / 1' easy", "3 x 10 min at
+threshold, recovery 2' jog", "8x400 m, rest 1'30 jog".
 
 DATES AND WEEKS — weeks run MONDAY to SUNDAY. "weekNumber" increases on every
 Monday. Never spread one week's sessions across a Monday: Pype regroups sessions
@@ -216,7 +236,8 @@ about four times longer, so use it only when length is not a constraint.
 2. As many entries in "weeks" as the plan has weeks — count them.
 3. In TRANSCRIBE mode: same number of sessions per week as the source, and not
    one figure changed.
-4. Every active session has a "pace" and an "intensity".
+4. Every session has a "durationMin"; every active one has a "pace" and an
+   "intensity", and "pace" holds values only, never words.
 5. Every session's numbers include its warm-up and cool-down.
 6. No "id", no "totalKm", no "totalDplus", no rest sessions.
 7. Valid JSON, minified, closed down to the final "}".
