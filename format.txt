@@ -1,4 +1,4 @@
-PYPE PLAN FORMAT — v1 (2026-11-27)
+PYPE PLAN FORMAT — v1 (2026-11-30)
 Canonical URL: https://lelouistiti.github.io/pype-site/format.txt
 
 You are reading this because someone wants a training plan imported into Pype,
@@ -52,6 +52,14 @@ reply, another app).
                          that got cut off. Omit it and a truncated plan imports
                          silently as a complete short one.
   "coachSummary": string Why this plan, what you assumed, what you estimated.
+  "records":    object   The runner's personal bests, if you know any — from the
+                         conversation, or from a connected account (Strava,
+                         Garmin…). Keys are EXACT tokens: "5k", "10k", "half",
+                         "marathon". Values are chronos as "mm:ss" or "h:mm:ss".
+                         Send only the ones you actually know; never estimate a
+                         PR the runner never ran. Pype shows them as the plan's
+                         starting records, and marks a new one when a race in
+                         the plan beats them.
   "lib":        object   The session-type library: each DISTINCT workout format
                          defined ONCE. Keys are short ("t1", "t2", …).
                          Entry = { "type", "title", "sport"?, "intensity",
@@ -79,6 +87,7 @@ Minimal valid example (shown expanded for readability — send it minified):
 
 {"planName":"10 km sub-50","goal":"10 km in 50:00","startDate":"2026-06-15",
 "endDate":"2026-06-28","coachSummary":"Paces derived from a recent 5 km in 24:30.",
+"records":{"5k":"24:30","10k":"51:40"},
 "lib":{
  "t1":{"type":"Endurance","title":"Easy run","intensity":"easy","detail":"steady easy run","pace":"5:40/km"},
  "t2":{"type":"Fractionné VMA","title":"Short intervals","intensity":"hard","detail":"8x400 m, rest 1'30 jog","pace":"4:30/km"},
