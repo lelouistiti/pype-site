@@ -1,5 +1,5 @@
 PYPE PLAN FORMAT — v1 (2026-11-30)
-Canonical URL: https://lelouistiti.github.io/pype-site/format.txt
+Canonical URL: https://pypeapp.github.io/format.txt
 
 You are reading this because someone wants a training plan imported into Pype,
 an offline training-calendar app. Reply with ONE JSON document following this
